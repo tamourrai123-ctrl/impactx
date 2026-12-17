@@ -9,9 +9,8 @@ export const site = {
   formAccessKey: clean(env.VITE_FORM_ACCESS_KEY) ?? 'f827df93-c3ae-49d1-95de-d1f8c0ca7505',
   email: clean(env.VITE_CONTACT_EMAIL),
   socials: [
-    { label: 'Facebook', url: clean(env.VITE_FACEBOOK_URL) },
-    { label: 'Instagram', url: clean(env.VITE_INSTAGRAM_URL) },
-    { label: 'LinkedIn', url: clean(env.VITE_LINKEDIN_URL) },
+    { label: 'Facebook', url: clean(env.VITE_FACEBOOK_URL) ?? 'https://www.facebook.com/ImpactXmarketing' },
+    { label: 'Instagram', url: clean(env.VITE_INSTAGRAM_URL) ?? 'https://www.instagram.com/xmarketing.0/' },
   ],
 }
 
