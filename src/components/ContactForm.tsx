@@ -40,10 +40,10 @@ export default function ContactForm({ initialService = '' }: { initialService?: 
     setStatus('sending')
     try {
       const res = await fetch(site.formEndpoint, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(v),
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: site.formAccessKey, subject: `New ImpactX website enquiry: ${v.service}`, from_name: 'ImpactX website', ...v }),
       })
       if (!res.ok) throw new Error(String(res.status))
-      // some providers (FormSubmit) answer 200 with { success: "false" }
+      // some providers (e.g. Web3Forms) answer 200 with { success: "false" }
       const data = await res.json().catch(() => null)
       if (data && String(data.success) === 'false') throw new Error('rejected')
       setStatus('sent')
