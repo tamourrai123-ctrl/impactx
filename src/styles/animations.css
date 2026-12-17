@@ -1,0 +1,8 @@
+@keyframes flow { to { stroke-dashoffset: -120; } }
+@keyframes blink { 50% { opacity: 0; } }
+.flow-line { stroke-dasharray: 14 106; animation: flow 3.2s linear infinite; }
+.caret { animation: blink 1.1s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .flow-line, .caret { animation: none; }
+}

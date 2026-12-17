@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "./animations.css";
+
+:root {
+  --black: #000000; --red: #ED101B; --white: #FFFFFF;
+  --grey: #999999; --surface: #101010; --muted: #A1A1A1;
+  --line: rgb(153 153 153 / 0.22);
+}
+@theme inline {
+  --color-ink: var(--black);
+  --color-red: var(--red);
+  --color-paper: var(--white);
+  --color-grey: var(--grey);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+}
+@layer base {
+  html { scroll-behavior: smooth; background: var(--black); }
+  body { @apply bg-ink font-sans text-paper antialiased; overflow-x: clip; }
+  ::selection { background: var(--red); color: var(--white); }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  section[id] { scroll-margin-top: 72px; }
+}
+@utility wrap { @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12; }
+@utility display {
+  font-stretch: 125%; font-weight: 750; text-transform: uppercase;
+  line-height: .94; letter-spacing: -.015em; text-wrap: balance;
+}
+@utility h-section { font-size: clamp(1.75rem, 4.6vw, 4.25rem); }
+@utility label {
+  @apply flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-muted;
+}
+@utility pad-y { padding-block: clamp(5rem, 10vw, 9.5rem); }
