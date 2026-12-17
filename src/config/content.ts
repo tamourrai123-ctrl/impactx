@@ -43,7 +43,6 @@ export const steps = [
 
 export const faqs = [
   ['What types of businesses do you work with?', 'Service businesses, local companies, startups and established brands that need a stronger website, more qualified enquiries or less manual work. If we are not the right fit, we will say so.'],
-  ['Do you work with international clients?', 'Yes. We work remotely and coordinate calls, reviews and updates around your time zone.'],
   ['Can you redesign my existing website?', 'Yes. We review what is working, keep what has value (including pages that already rank) and rebuild the rest.'],
   ['How long does website development take?', 'It depends on scope. A focused landing page is often a matter of weeks, while a larger custom site takes longer. You get a timeline in writing after we understand the project.'],
   ['What kind of AI automation can you build?', 'Lead capture and qualification, automated follow-ups, enquiry handling and workflows that connect the tools you already use. We recommend automation only where it saves real work.'],
