@@ -1,0 +1,27 @@
+/* three service mock-ups, shared. Sizes follow font-size of the parent. */
+.vz{--f:#000;--s:#101010;--l:rgba(255,255,255,.16);--a:#ED101B;color:#fff;width:100%;font-family:"Inter Tight",sans-serif}
+.vz-web{background:var(--f);border:1px solid var(--l);box-shadow:14px 14px 0 var(--a);transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s}
+.vz-web:hover{transform:translate(-5px,-5px);box-shadow:19px 19px 0 var(--a)}
+.vz-web .bar{display:flex;gap:6px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--l)}
+.vz-web .bar i{width:8px;height:8px;border-radius:50%;background:#999;opacity:.6}.vz-web .bar i:first-child{background:var(--a);opacity:1}
+.vz-web .bar b{flex:1;height:16px;background:var(--s);border-radius:99px;margin-left:10px}
+.vz-web .bd{padding:7% 8% 9%;aspect-ratio:4/3}
+.vz-web .hl{display:block;height:7%;min-height:14px;background:#fff;margin-bottom:3%;transform-origin:left;animation:grow 1.3s cubic-bezier(.22,1,.36,1) both}
+.vz-web .w1{width:82%}.vz-web .w2{width:62%;background:var(--a);animation-delay:.12s}.vz-web .w3{width:44%;animation-delay:.24s}
+.vz-web p{height:6px;background:#999;opacity:.4;margin:3% 0 0;width:56%}.vz-web p+p{width:38%}
+.vz-web .bt{display:flex;gap:10px;margin-top:9%}.vz-web .bt b{width:26%;height:28px;background:var(--a)}.vz-web .bt b+b{background:none;border:1px solid #999}
+@keyframes grow{from{transform:scaleX(0)}}
+.vz-ads{background:var(--s);border:1px solid var(--l);padding:clamp(16px,3%,26px)}
+.vz-ads .se{display:flex;gap:10px;align-items:center;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:12px 18px;background:#000;font-size:14px}
+.vz-ads .se svg{flex:none}.vz-ads .se span{display:inline-block;clip-path:inset(0 100% 0 0);animation:typing 7s steps(20) infinite}
+.vz-ads .ad{margin-top:16px;border:1px solid var(--a);background:#000;padding:18px;animation:adin 7s infinite}
+.vz-ads small{font-weight:700;font-size:11px;display:block}.vz-ads strong{display:block;font-size:19px;line-height:1.2;margin:8px 0}.vz-ads .ad span{color:#A1A1A1;font-size:14px}
+.vz-ads .gh{height:58px;border:1px solid var(--l);margin-top:12px;padding:14px;display:grid;gap:8px;align-content:start}.vz-ads .gh b{display:block;height:6px;background:#999;opacity:.3}.vz-ads .gh b:first-child{width:70%;height:9px;opacity:.45}
+@keyframes typing{0%{clip-path:inset(0 100% 0 0)}35%,92%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 100% 0 0)}}
+@keyframes adin{0%,35%{opacity:0;transform:translateY(12px)}46%,92%{opacity:1;transform:none}100%{opacity:0}}
+.vz-ai{background:var(--s);border:1px solid var(--l)}.vz-ai svg{display:block;width:100%;height:auto}
+.vz-ai .n rect{fill:#000;stroke:#999;stroke-opacity:.6}.vz-ai .n.hot rect{fill:var(--a);stroke:var(--a)}
+.vz-ai text{fill:#fff;font:600 12.5px "Inter Tight",sans-serif}
+.vz-ai .e{fill:none;stroke:#999;stroke-opacity:.35}.vz-ai .f{fill:none;stroke:var(--a);stroke-width:2;stroke-dasharray:14 106;animation:flow 3.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-120}}
+@media(prefers-reduced-motion:reduce){.vz-ads .se span{clip-path:none}.vz-ads .ad{opacity:1}.vz-ai .f{animation:none;stroke-dasharray:none;stroke-opacity:.6}}

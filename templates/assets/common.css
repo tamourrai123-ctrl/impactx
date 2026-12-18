@@ -1,0 +1,28 @@
+/* shared by all templates: drawer, cursor, footer base, a11y */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#menu{display:none;position:relative;width:48px;height:48px;background:none;border:0;cursor:pointer;z-index:60}
+#menu i{position:absolute;left:12px;right:12px;height:2px;background:#fff;transition:transform .4s,top .4s}
+#menu i:nth-child(1){top:18px}#menu i:nth-child(2){top:28px}
+.menu-open #menu i:nth-child(1){top:23px;transform:rotate(45deg)}
+.menu-open #menu i:nth-child(2){top:23px;transform:rotate(-45deg)}
+#drawer{position:fixed;inset:0;z-index:40;background:#000;padding:110px 24px 28px;display:flex;flex-direction:column;gap:4px;transform:translateY(-100%);visibility:hidden;transition:transform .6s cubic-bezier(.22,1,.36,1),visibility 0s .6s;overflow:auto}
+.menu-open #drawer{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.menu-open{overflow:hidden}
+#drawer a:not(.btn,.b-red){font-size:clamp(34px,10vw,56px);line-height:1.15;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+#drawer .btn,#drawer .b-red{margin-top:26px;align-self:flex-start}
+@media(max-width:900px){#menu{display:block}.links,.nav-cta{display:none!important}}
+#cursor{position:fixed;left:0;top:0;pointer-events:none;z-index:99}
+#cursor span{display:grid;place-items:center;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:#ED101B;color:#fff;font:600 13px/1 "Inter Tight",sans-serif;transform:scale(0);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+#cursor.on span{transform:scale(1)}
+footer{padding:clamp(56px,7vw,100px) var(--pad,24px) 28px;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}
+footer img{height:104px;width:auto;margin-bottom:18px}
+footer p{max-width:30ch;color:#A1A1A1}
+footer h4{font-size:15px;font-weight:600;margin-bottom:10px}
+footer nav a{display:block;padding:7px 0;color:#A1A1A1;transition:color .25s}
+footer nav a:hover{color:#ED101B}
+footer .copy{grid-column:1/-1;max-width:none;border-top:1px solid rgba(255,255,255,.18);padding-top:22px;font-size:14px}
+@media(max-width:700px){footer{grid-template-columns:1fr 1fr}footer>div:first-child{grid-column:1/-1}}
+@keyframes up{to{transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto!important}}

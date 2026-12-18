@@ -1,11 +1,11 @@
 @import "tailwindcss";
-@import "@fontsource-variable/archivo/wdth.css";
-@import "./animations.css";
+@import "@fontsource-variable/bricolage-grotesque/index.css";
 
 :root {
   --black: #000000; --red: #ED101B; --white: #FFFFFF;
   --grey: #999999; --surface: #101010; --muted: #A1A1A1;
-  --line: rgb(153 153 153 / 0.22);
+  --bone: #F2ECE6; --wine: #2A0508; --crim: #9E0B14; --rose: #F4CFCC;
+  --line: rgb(255 255 255 / 0.16);
 }
 @theme inline {
   --color-ink: var(--black);
@@ -14,23 +14,31 @@
   --color-grey: var(--grey);
   --color-surface: var(--surface);
   --color-muted: var(--muted);
+  --color-bone: var(--bone);
+  --color-wine: var(--wine);
+  --color-crim: var(--crim);
+  --color-rose: var(--rose);
   --color-line: var(--line);
-  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --font-sans: "Bricolage Grotesque Variable", system-ui, sans-serif;
 }
 @layer base {
   html { scroll-behavior: smooth; background: var(--black); }
-  body { @apply bg-ink font-sans text-paper antialiased; overflow-x: clip; }
+  body { @apply bg-ink font-sans text-paper antialiased; overflow-x: clip; font-size: 17px; line-height: 1.6; }
   ::selection { background: var(--red); color: var(--white); }
   :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
-  section[id] { scroll-margin-top: 72px; }
+  section[id] { scroll-margin-top: 60px; }
+  summary::-webkit-details-marker { display: none; }
 }
-@utility wrap { @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12; }
-@utility display {
-  font-stretch: 125%; font-weight: 750; text-transform: uppercase;
-  line-height: .94; letter-spacing: -.015em; text-wrap: balance;
+@utility wrap { @apply mx-auto w-full max-w-[1500px] px-5 sm:px-8 lg:px-14; }
+@utility display { font-weight: 800; letter-spacing: -.045em; line-height: .95; text-wrap: balance; }
+@utility pad-y { padding-block: clamp(4.5rem, 9vw, 8.75rem); }
+@keyframes mq { to { transform: translateX(-50%); } }
+@keyframes flow { to { stroke-dashoffset: -120; } }
+@keyframes blink { 50% { opacity: 0; } }
+.marquee { animation: mq 38s linear infinite; }
+.flow-line { stroke-dasharray: 14 106; animation: flow 3.2s linear infinite; }
+.caret { animation: blink 1.1s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee, .flow-line, .caret { animation: none; }
 }
-@utility h-section { font-size: clamp(1.75rem, 4.6vw, 4.25rem); }
-@utility label {
-  @apply flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-muted;
-}
-@utility pad-y { padding-block: clamp(5rem, 10vw, 9.5rem); }

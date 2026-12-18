@@ -1,54 +1,42 @@
 import { useRef } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { projects } from '../config/content'
-import { Label, Reveal, ease } from './ui'
-
-function Project({ p, i }: { p: (typeof projects)[number]; i: number }) {
-  const ref = useRef<HTMLElement>(null)
-  const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [16, -16])
-  const flip = i % 2 === 1
-  return (
-    <article ref={ref} className="grid items-end gap-7 lg:grid-cols-12 lg:gap-12">
-      <a href={p.url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden
-        className={`group block lg:col-span-8 ${flip ? 'lg:order-2' : ''}`}>
-        <motion.div className="relative overflow-hidden border border-line bg-surface"
-          initial="hide" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
-          <motion.div style={{ y, scale: 1.07 }}>
-            <img src={p.image} alt={`Homepage of the ${p.name} website concept`} loading="lazy"
-              className="block aspect-[5/3] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
-          </motion.div>
-          <motion.div className="absolute inset-0 origin-bottom bg-red" variants={{ hide: { scaleY: 1 }, show: { scaleY: 0 } }} transition={{ duration: 1, ease }} />
-        </motion.div>
-      </a>
-      <Reveal className={`lg:col-span-4 ${flip ? 'lg:order-1' : ''}`}>
-        <p className="text-xs uppercase tracking-[0.2em] text-muted">Concept <span className="text-red">/</span> {p.industry}</p>
-        <h3 className="display mt-4 text-2xl sm:text-3xl lg:text-[2.1rem]">{p.name}</h3>
-        <p className="mt-5 max-w-md leading-relaxed text-muted">{p.description}</p>
-        <a href={p.url} target="_blank" rel="noopener noreferrer"
-          className="group mt-6 inline-flex min-h-12 items-center gap-3 border-b border-red text-sm font-semibold transition-colors hover:text-red">
-          View Project<span className="sr-only">: {p.name} (opens in a new tab)</span>
-          <ArrowUpRight aria-hidden className="size-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
-        </a>
-      </Reveal>
-    </article>
-  )
-}
 
 export default function Portfolio() {
+  const car = useRef<HTMLDivElement>(null)
+  const go = (d: number) => {
+    const c = car.current
+    const card = c?.querySelector('article')
+    if (c && card) c.scrollBy({ left: d * (card.getBoundingClientRect().width + 24), behavior: 'smooth' })
+  }
+  const ctl = 'grid size-[54px] place-items-center rounded-full border border-rose/50 text-paper transition-colors hover:bg-rose hover:text-wine'
   return (
-    <section id="work" className="border-t border-line">
-      <div className="wrap pad-y">
-        <Label>Our work</Label>
-        <div className="mt-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <h2 className="display h-section max-w-[15ch]">Good work speaks for itself.</h2>
-          <p className="max-w-xs text-sm leading-relaxed text-muted">A selection of website concepts we designed and built. They are demonstration projects, live for you to explore.</p>
+    <section id="work" className="bg-wine pad-y">
+      <div className="wrap flex flex-wrap items-end justify-between gap-6">
+        <h2 className="display max-w-[12ch] text-[clamp(2.75rem,6.6vw,7.25rem)]">Good work speaks for itself.</h2>
+        <div className="flex gap-2.5">
+          <button type="button" onClick={() => go(-1)} aria-label="Previous project" className={ctl}><ArrowLeft aria-hidden className="size-5" /></button>
+          <button type="button" onClick={() => go(1)} aria-label="Next project" className={ctl}><ArrowRight aria-hidden className="size-5" /></button>
         </div>
-        <div className="mt-16 space-y-24 lg:mt-24 lg:space-y-36">
-          {projects.map((p, i) => <Project key={p.url} p={p} i={i} />)}
-        </div>
+      </div>
+      <div ref={car} tabIndex={0} aria-label="Selected projects" className="flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-2.5 pt-14 [scrollbar-width:none] sm:px-8 lg:px-14 [&::-webkit-scrollbar]:hidden" style={{ scrollPaddingLeft: 'max(1.25rem, calc((100vw - 1500px) / 2 + 3.5rem))' }}>
+        {projects.map((p) => (
+          <article key={p.name} className="relative w-[min(82vw,920px)] shrink-0 snap-start">
+            <a href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${p.name} (new tab)`} className="group block aspect-[16/10] overflow-hidden rounded-[14px] border border-rose/20 bg-ink">
+              <img src={p.image} alt={`Homepage of the ${p.name} website concept`} loading="lazy" className="size-full object-cover object-top transition-transform duration-[900ms] group-hover:scale-[1.04]" />
+            </a>
+            <div className="mt-5 grid items-end gap-x-8 gap-y-2 sm:grid-cols-[1fr_auto]">
+              <div>
+                <h3 className="display text-[clamp(1.9rem,3.6vw,3.5rem)]">{p.name}</h3>
+                <span className="mt-2.5 inline-block rounded-full bg-rose px-3 py-0.5 text-sm font-semibold text-wine">{p.industry}</span>
+              </div>
+              <a href={p.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[54px] items-center justify-center rounded-full bg-rose px-8 font-bold text-wine transition-transform hover:-translate-y-0.5 sm:row-span-2 sm:col-start-2 sm:row-start-1 max-sm:w-full">
+                View Project<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              <p className="max-w-[44ch] text-[#D8B7B4]">{p.description}</p>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   )

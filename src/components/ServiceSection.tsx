@@ -1,51 +1,46 @@
+import { useState, type KeyboardEvent } from 'react'
 import { services } from '../config/content'
 import ServiceVisual from './ServiceVisuals'
-import { Button, Label, Reveal } from './ui'
-
-type S = (typeof services)[number]
-const Items = ({ s, cols }: { s: S; cols?: boolean }) => (
-  <ul className={`mt-8 grid border-t border-line ${cols ? 'sm:grid-cols-2 sm:gap-x-8' : ''}`}>
-    {s.items.map((t) => (
-      <li key={t} className="group relative flex items-center gap-3 border-b border-line py-3 text-sm transition-[padding] duration-300 hover:pl-2">
-        <span aria-hidden className="h-px w-3 bg-red transition-[width] duration-300 group-hover:w-6" />{t}
-        <span aria-hidden className="absolute -bottom-px left-0 h-px w-full origin-left scale-x-0 bg-red transition-transform duration-500 group-hover:scale-x-100" />
-      </li>
-    ))}
-  </ul>
-)
-const Copy = ({ s, cols }: { s: S; cols?: boolean }) => (
-  <Reveal>
-    <p className="flex items-baseline gap-3 text-sm"><span className="text-red">{s.num}</span><span className="uppercase tracking-[0.18em]">{s.name}</span></p>
-    <h3 className="mt-5 max-w-[16ch] text-3xl font-semibold leading-[1.05] tracking-tight [font-stretch:112%] sm:text-4xl lg:text-5xl">{s.headline}</h3>
-    <p className="mt-6 max-w-lg leading-relaxed text-muted">{s.description}</p>
-    <Items s={s} cols={cols} />
-    <div className="mt-9"><Button to={`/services/${s.slug}`} variant="line">Explore {s.name}</Button></div>
-  </Reveal>
-)
+import { Button } from './ui'
 
 export default function Services() {
-  const [web, ads, ai] = services
+  const [i, setI] = useState(0)
+  const onKey = (e: KeyboardEvent, idx: number) => {
+    const n = e.key === 'ArrowDown' ? idx + 1 : e.key === 'ArrowUp' ? idx - 1 : null
+    if (n === null) return
+    e.preventDefault()
+    const t = (n + services.length) % services.length
+    setI(t)
+    document.getElementById(`tab-${t}`)?.focus()
+  }
+  const s = services[i]
   return (
-    <section id="services" className="border-t border-line">
-      <div className="wrap pt-[clamp(5rem,10vw,9.5rem)]">
-        <Label>What we do</Label>
-        <h2 className="display h-section mt-8 max-w-[19ch]">The tools to move your business forward.</h2>
-      </div>
-      {/* 01: copy left, tilting browser right */}
-      <article className="wrap grid items-center gap-12 py-20 lg:grid-cols-[.85fr_1.15fr] lg:gap-20 lg:py-32">
-        <Copy s={web} cols /><ServiceVisual slug={web.slug} />
-      </article>
-      {/* 02: full-bleed surface band, visual first */}
-      <article className="border-y border-line bg-surface">
-        <div className="wrap grid items-center gap-12 py-20 lg:grid-cols-2 lg:gap-24 lg:py-28">
-          <div className="border border-line lg:order-1 max-lg:order-2"><ServiceVisual slug={ads.slug} /></div>
-          <div className="lg:order-2"><Copy s={ads} cols /></div>
+    <section id="services" className="bg-bone pad-y text-ink">
+      <div className="wrap">
+        <h2 className="display max-w-[13ch] text-[clamp(2.75rem,6.6vw,7.25rem)]">The tools to move your business forward.</h2>
+        <div className="mt-16 grid items-start gap-10 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">
+          <div role="tablist" aria-label="Services" aria-orientation="vertical" className="flex flex-col items-start">
+            {services.map((x, idx) => (
+              <button key={x.slug} id={`tab-${idx}`} role="tab" aria-selected={i === idx} aria-controls={`panel-${idx}`} tabIndex={i === idx ? 0 : -1}
+                onClick={() => setI(idx)} onKeyDown={(e) => onKey(e, idx)}
+                className={`display cursor-pointer py-1 text-left text-[clamp(2.4rem,5.6vw,6rem)] transition-[color,transform] duration-500 ${i === idx ? 'translate-x-3.5 text-ink' : 'text-ink/30 hover:text-ink/60'}`}>
+                {i === idx && <span aria-hidden className="mr-[.16em] inline-block size-[.26em] rounded-full bg-red align-[.14em]" />}{x.name}
+              </button>
+            ))}
+          </div>
+          <div id={`panel-${i}`} role="tabpanel" aria-labelledby={`tab-${i}`} className="grid gap-x-10 gap-y-7 rounded-2xl border border-ink/10 bg-paper p-6 shadow-[0_24px_60px_rgba(42,5,8,.08)] sm:p-10 md:grid-cols-2">
+            <div className="md:col-span-2">
+              <h3 className="text-[clamp(1.6rem,2.5vw,2.5rem)] font-bold leading-[1.08] tracking-[-.03em]">{s.headline}</h3>
+              <p className="mt-3.5 max-w-[38em] text-[#4a4040]">{s.description}</p>
+            </div>
+            <div className="self-start">
+              <ul>{s.items.map((t) => <li key={t} className="border-t border-ink/15 py-2.5 text-base">{t}</li>)}</ul>
+              <div className="mt-6"><Button to={`/services/${s.slug}`}>Explore {s.name}</Button></div>
+            </div>
+            <div className="self-center"><ServiceVisual key={s.slug} slug={s.slug} /></div>
+          </div>
         </div>
-      </article>
-      {/* 03: open composition with workflow graph */}
-      <article className="wrap grid items-center gap-16 py-20 lg:grid-cols-[1fr_1fr] lg:py-32">
-        <Copy s={ai} /><ServiceVisual slug={ai.slug} />
-      </article>
+      </div>
     </section>
   )
 }

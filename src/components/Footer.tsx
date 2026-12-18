@@ -5,7 +5,7 @@ import { nav, site } from '../config/site'
 const link = 'inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-red'
 export default function Footer() {
   return (
-    <footer className="border-t border-line">
+    <footer className="border-t border-line bg-ink">
       <div className="wrap grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]">
         <div className="sm:col-span-2 lg:col-span-1">
           <img src={logo} alt="ImpactX Marketing logo" width={356} height={234} loading="lazy" className="h-28 w-auto" />

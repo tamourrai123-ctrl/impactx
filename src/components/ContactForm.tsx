@@ -73,7 +73,7 @@ export default function ContactForm({ initialService = '' }: { initialService?: 
         </select>{err('service')}</div>
       <div className="sm:col-span-2"><label className={label} htmlFor="details">Project details</label><textarea {...props('details')} rows={5} />{err('details')}</div>
       <div className="space-y-5 sm:col-span-2">
-        <button type="submit" disabled={status === 'sending'} className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-red px-8 text-sm font-semibold transition-colors hover:bg-paper hover:text-ink disabled:opacity-60 max-sm:w-full">
+        <button type="submit" disabled={status === 'sending'} className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-red px-8 text-base font-bold transition-colors hover:bg-paper hover:text-ink disabled:opacity-60 max-sm:w-full">
           {status === 'sending' && <Loader2 aria-hidden className="size-4 animate-spin" />}
           {status === 'sending' ? 'Sending message' : 'Send message'}
         </button>

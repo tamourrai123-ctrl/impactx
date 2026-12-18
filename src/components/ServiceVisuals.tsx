@@ -16,7 +16,7 @@ function WebVisual() {
   }
   return (
     <div aria-hidden onPointerMove={move} onPointerLeave={() => { rx.set(0); ry.set(0) }} className="py-6 [perspective:1100px]">
-      <motion.div style={{ rotateX: rx, rotateY: ry }} className="relative border border-line bg-surface shadow-[18px_18px_0_-1px_#000,18px_18px_0_0_rgba(237,16,27,.55)]">
+      <motion.div style={{ rotateX: rx, rotateY: ry }} className="relative border border-line bg-surface shadow-[14px_14px_0_#ED101B]">
         <div className="flex items-center gap-1.5 border-b border-line px-4 py-3">
           <i className="size-2 rounded-full bg-red" /><i className="size-2 rounded-full bg-grey/50" /><i className="size-2 rounded-full bg-grey/50" />
           <span className="ml-3 h-5 flex-1 rounded-full bg-ink" />
@@ -57,7 +57,7 @@ function AdsVisual() {
         <span>{query.slice(0, n)}<span className="caret text-red">|</span></span>
       </div>
       <motion.div className="mt-5 border border-red bg-ink p-5" animate={done ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }} transition={{ duration: 0.7, ease }}>
-        <p className="text-[11px] font-semibold">Sponsored <span className="font-normal text-muted">· yourbusiness</span></p>
+        <p className="text-[11px] font-semibold">Sponsored</p>
         <p className="mt-2 text-lg font-semibold sm:text-xl">Your business, at the moment they search</p>
         <p className="mt-2 text-sm text-muted">Clear message. Relevant offer. One obvious next step.</p>
       </motion.div>
