@@ -110,5 +110,5 @@ function AiVisual() {
 }
 
 export default function ServiceVisual({ slug }: { slug: ServiceSlug }) {
-  return slug === 'web-development' ? <WebVisual /> : slug === 'google-ads' ? <AdsVisual /> : <AiVisual />
+  return <div className="text-paper">{slug === 'web-development' ? <WebVisual /> : slug === 'google-ads' ? <AdsVisual /> : <AiVisual />}</div>
 }
