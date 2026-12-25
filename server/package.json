@@ -7,6 +7,7 @@
     "node": ">=18.18"
   },
   "scripts": {
+    "build": "node -e \"console.log('No build step for the server')\"",
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
     "models": "node scripts/list-models.js",
