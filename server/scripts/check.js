@@ -1,24 +1,8 @@
-// Checks Supabase, Brevo and Groq connections using server/.env. Never prints secrets.
+// Checks Brevo and Groq connections using server/.env. Never prints secrets.
 import { config } from '../src/config.js'
-import { createClient } from '@supabase/supabase-js'
 
 const ok = (m) => console.log(`  OK    ${m}`)
 const bad = (m) => console.log(`  FAIL  ${m}`)
-
-console.log('Supabase')
-if (!config.supabase.url || !config.supabase.serviceKey) bad('SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY is empty in server/.env')
-else {
-  try {
-    const db = createClient(config.supabase.url, config.supabase.serviceKey, { auth: { persistSession: false } })
-    for (const t of ['leads', 'conversations']) {
-      const { error, count } = await db.from(t).select('id', { count: 'exact', head: true })
-      if (!error) ok(`table "${t}" reachable (${count ?? 0} rows)`)
-      else if (/relation .* does not exist|schema cache|PGRST205|42P01/i.test(`${error.code} ${error.message}`)) bad(`table "${t}" not found. Run supabase/schema.sql in the Supabase SQL Editor.`)
-      else if (/invalid api key|JWT|apikey/i.test(error.message)) bad('key rejected. Use the secret / service_role key, not the publishable (anon) key.')
-      else bad(`table "${t}": ${error.message || error.code || 'unknown error'}`)
-    }
-  } catch (e) { bad(`could not connect: ${e.cause?.code || e.message}. Check SUPABASE_URL.`) }
-}
 
 console.log('Brevo')
 if (!config.email.apiKey) bad('BREVO_API_KEY is empty')

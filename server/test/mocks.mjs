@@ -1,4 +1,4 @@
-// Local stand-ins for Groq, Supabase (PostgREST) and Brevo. Used only by tests.
+// Local stand-ins for Groq and Brevo. Used only by tests.
 import http from 'node:http'
 
 export const state = { groqRequests: [], leads: [], conversations: [], emails: [] }
@@ -28,29 +28,6 @@ export function startGroq(port) {
         await new Promise((r) => setTimeout(r, 5))
       }
       res.write('data: [DONE]\n\n'); res.end()
-    }).listen(port, () => ok(s))
-  })
-}
-
-export function startSupabase(port) {
-  return new Promise((ok) => {
-    const s = http.createServer(async (req, res) => {
-      const url = new URL(req.url, 'http://x')
-      if (req.headers.apikey !== 'service-key-test') return json(res, 401, { message: 'bad key' })
-      if (url.pathname === '/rest/v1/leads' && req.method === 'GET') {
-        const email = url.searchParams.get('email')?.replace('eq.', '')
-        return json(res, 200, state.leads.filter((l) => l.email === email).map((l) => ({ id: l.id })))
-      }
-      if (url.pathname === '/rest/v1/leads' && req.method === 'POST') {
-        const row = { id: `lead-${state.leads.length + 1}`, ...JSON.parse(await readBody(req)) }
-        state.leads.push(row)
-        return json(res, 201, { id: row.id })
-      }
-      if (url.pathname === '/rest/v1/conversations' && req.method === 'POST') {
-        state.conversations.push(JSON.parse(await readBody(req)))
-        res.writeHead(201); return res.end()
-      }
-      json(res, 404, { message: 'nope' })
     }).listen(port, () => ok(s))
   })
 }

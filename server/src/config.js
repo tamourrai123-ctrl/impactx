@@ -17,7 +17,6 @@ export const config = {
     timeoutMs: num(process.env.GROQ_TIMEOUT_MS, 25000),
     temperature: num(process.env.GROQ_TEMPERATURE, 0.5),
   },
-  supabase: { url: process.env.SUPABASE_URL || '', serviceKey: process.env.SUPABASE_SERVICE_ROLE_KEY || '' },
   email: {
     apiKey: process.env.BREVO_API_KEY || '',
     apiUrl: (process.env.BREVO_API_URL || 'https://api.brevo.com/v3').replace(/\/$/, ''),
@@ -38,7 +37,6 @@ export const config = {
 export function configProblems() {
   const p = []
   if (!config.groq.apiKey) p.push('GROQ_API_KEY is not set: chat will return a "not configured" error.')
-  if (!config.supabase.url || !config.supabase.serviceKey) p.push('SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY not set: lead submission will fail.')
   if (!config.email.apiKey || !config.email.from || !config.email.to.length) p.push('BREVO_API_KEY / EMAIL_FROM / LEAD_NOTIFY_EMAIL not set: leads are saved but no email is sent.')
   if (!config.allowedOrigins.length) p.push('ALLOWED_ORIGINS is empty: browsers from other origins will be blocked.')
   return p
