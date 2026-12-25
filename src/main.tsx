@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes, useLocation, Navigate } from 'react-route
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import ChatWidget from './chatbot/ChatWidget'
 import Home from './pages/Home'
 import { ease } from './components/ui'
 import './styles/globals.css'
@@ -45,6 +46,7 @@ function App() {
         </AnimatePresence>
       </main>
       <Footer />
+      <ChatWidget />
     </>
   )
 }

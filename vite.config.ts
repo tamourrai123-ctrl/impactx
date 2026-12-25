@@ -10,6 +10,8 @@ const routes = ['/', '/contact', '/services/web-development', '/services/google-
 export default defineConfig(({ mode }) => {
   const site = (loadEnv(mode, process.cwd(), 'VITE_').VITE_SITE_URL || PLACEHOLDER).replace(/\/$/, '')
   return {
+    // Local development: forward /api calls to the chat server (npm run dev in /server).
+    server: { proxy: { '/api': 'http://localhost:8787' } },
     plugins: [react(), tailwindcss(), {
       name: 'seo-files',
       transformIndexHtml: (html: string) => html.replaceAll('__SITE_URL__', site),

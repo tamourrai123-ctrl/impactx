@@ -29,3 +29,7 @@ Copy `.env.example` to `.env` and fill in what you have. Everything is optional.
 
 ## Deploy
 Vercel: import the folder, framework "Vite". `vercel.json` already handles client-side routes.
+
+
+## AI chat assistant
+The floating assistant (`src/chatbot/`) talks to the separate backend in `server/`. See `server/README.md` for setup, deployment and testing. Set `VITE_CHAT_API_URL` to the deployed server URL in Vercel.
