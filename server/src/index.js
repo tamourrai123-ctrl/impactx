@@ -1,7 +1,5 @@
 import { config, configProblems } from './config.js'
-import { createApp } from './app.js'
-
-const app = createApp()
+import app from './app.js'
 
 // Vercel runs the exported app as a function; locally and on Render/Railway we start our own listener.
 if (!process.env.VERCEL) {

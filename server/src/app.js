@@ -24,3 +24,6 @@ export function createApp() {
   })
   return app
 }
+
+// Default export so platforms that pick src/app.js as the entry (Vercel) get a ready app.
+export default createApp()
