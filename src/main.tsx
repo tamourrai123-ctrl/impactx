@@ -46,7 +46,8 @@ function App() {
         </AnimatePresence>
       </main>
       <Footer />
-      <ChatWidget />
+      {/* Hidden in production until a chat server address is configured (VITE_CHAT_API_URL). */}
+      {(import.meta.env.DEV || import.meta.env.VITE_CHAT_API_URL) && <ChatWidget />}
     </>
   )
 }

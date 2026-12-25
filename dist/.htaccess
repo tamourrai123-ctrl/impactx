@@ -1,0 +1,9 @@
+# React single-page app on Apache (Hostinger). WordPress lives in /blog and handles its own URLs.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^blog(/|$) - [L]
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^ index.html [L]
+</IfModule>
