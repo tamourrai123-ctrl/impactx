@@ -1,9 +1,47 @@
-# React single-page app on Apache (Hostinger). WordPress lives in /blog and handles its own URLs.
+# ImpactX Marketing on Hostinger (Apache/LiteSpeed). Pages are prerendered HTML (contact.html, services/*.html ...)
+# that load the React app. WordPress lives in /blog and handles its own URLs.
+
+<IfModule mod_mime.c>
+AddType "text/markdown; charset=utf-8" .md
+AddType "text/plain; charset=utf-8" .txt
+</IfModule>
+
+<IfModule mod_headers.c>
+# Home page tells agents where llms.txt and the Markdown copy are (RFC 8288 Link header).
+SetEnvIf Request_URI "^/(index\.html)?$" LINK_HOME=1
+Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\"" env=LINK_HOME
+Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\"" env=REDIRECT_LINK_HOME
+# The same URL can answer with HTML or Markdown, so caches must key on Accept.
+<FilesMatch "\.(html|md)$">
+Header append Vary Accept
+</FilesMatch>
+</IfModule>
+
 <IfModule mod_rewrite.c>
 RewriteEngine On
+
+# WordPress handles /blog
 RewriteRule ^blog(/|$) - [L]
+
+# Agents that ask for Markdown get the .md copy of the page
+RewriteCond %{HTTP:Accept} text/markdown
+RewriteCond %{DOCUMENT_ROOT}/index.md -f
+RewriteRule ^$ index.md [L]
+RewriteCond %{HTTP:Accept} text/markdown
+RewriteCond %{DOCUMENT_ROOT}/$1.md -f
+RewriteRule ^(.+?)/?$ $1.md [L]
+
+# Real files and folders are served as they are
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
-RewriteRule ^ index.html [L]
+
+# /contact -> contact.html, /services/google-ads -> services/google-ads.html
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+
+# Anything else is a real 404 (shows 404.html)
+RewriteRule ^ - [R=404,L]
 </IfModule>
+
+ErrorDocument 404 /404.html

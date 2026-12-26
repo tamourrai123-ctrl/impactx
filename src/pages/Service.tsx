@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { services } from '../config/content'
 import ServiceVisual from '../components/ServiceVisuals'
@@ -7,7 +6,6 @@ import { Button } from '../components/ui'
 export default function Service() {
   const { slug } = useParams()
   const s = services.find((x) => x.slug === slug)
-  useEffect(() => { if (s) document.title = `${s.name} | ImpactX Marketing` }, [s])
   if (!s) return <Navigate to="/#services" replace />
   return (
     <div className="wrap pb-24 pt-36 lg:pt-44">

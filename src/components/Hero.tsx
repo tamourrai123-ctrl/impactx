@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { motion } from 'motion/react'
 import { projects } from '../config/content'
 import { Button, ease } from './ui'
@@ -15,9 +16,11 @@ export default function Hero() {
       <div>
         <h1 className="display text-[clamp(3.25rem,7vw,8rem)]" aria-label="Make your next move count.">
           {lines.map((l, i) => (
-            <span key={l} aria-hidden className="block overflow-hidden pb-[.08em] -mb-[.08em]">
-              <motion.span className={`block `} initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 1, ease, delay: i * 0.1 }}>{l}</motion.span>
-            </span>
+            <Fragment key={l}>
+              <span aria-hidden className="block overflow-hidden pb-[.08em] -mb-[.08em]">
+                <motion.span className="block" initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 1, ease, delay: i * 0.1 }}>{l}</motion.span>
+              </span>{' '}
+            </Fragment>
           ))}
         </h1>
         <motion.p className="mb-8 mt-8 max-w-[30em] text-lg text-muted lg:text-xl" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55, duration: 0.9 }}>

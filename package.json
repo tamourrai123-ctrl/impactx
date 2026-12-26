@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir node_modules/.cache/ssr && node scripts/prerender.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -21,8 +21,10 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@types/turndown": "^5.0.6",
     "@vitejs/plugin-react": "^5.2.0",
     "tailwindcss": "^4.3.5",
+    "turndown": "^7.2.5",
     "typescript": "^5.9.3",
     "vite": "^7.3.8"
   }

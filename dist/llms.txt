@@ -1,0 +1,21 @@
+# ImpactX Marketing
+
+> ImpactX Marketing helps businesses grow with modern websites, strategic Google Ads campaigns and practical AI automation.
+
+Every page is also available as Markdown: send an `Accept: text/markdown` header, or use the .md links below.
+
+## Services
+- [Web Development](https://impactx.ovacsol.com/services/web-development.md): We design and develop modern, responsive websites that communicate your value, build trust, and turn visitors into enquiries.
+- [Google Ads](https://impactx.ovacsol.com/services/google-ads.md): Reach customers actively searching for your services through carefully structured and optimized Google Ads campaigns.
+- [AI Automation](https://impactx.ovacsol.com/services/ai-automation.md): Build smarter workflows with practical AI automation that helps manage enquiries, follow up with leads, and simplify everyday business processes.
+
+## Company
+- [Home](https://impactx.ovacsol.com/index.md): What ImpactX Marketing does, how it works and common questions
+- [Contact](https://impactx.ovacsol.com/contact.md): Send an enquiry
+- [Privacy Policy](https://impactx.ovacsol.com/privacy.md): What the contact form and chat assistant collect
+- [Terms of Use](https://impactx.ovacsol.com/terms.md): Terms for using the website
+
+## Concept projects
+- [Apex AutoCare](https://apexautocare-one.vercel.app): Automotive website concept focused on presenting services through a modern digital experience.
+- [Real Estate Demo](https://realestate-zeta-mauve.vercel.app): Real estate website concept designed to showcase property listings and create an intuitive browsing experience.
+- [Loudmouth Studio](https://loudmouthstudio.vercel.app): Creative website concept with a distinctive visual identity and modern presentation.

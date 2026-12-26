@@ -32,7 +32,14 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-      <div className="wrap border-t border-line py-6 text-xs text-muted">© 2026 ImpactX Marketing. All rights reserved.</div>
+      <div className="wrap flex flex-wrap items-center justify-between gap-x-8 border-t border-line py-4 text-xs text-muted">
+        <p>© 2026 ImpactX Marketing. All rights reserved.</p>
+        <ul className="flex flex-wrap gap-x-6">
+          {site.email && <li><a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center hover:text-red">{site.email}</a></li>}
+          <li><Link to="/privacy" className="inline-flex min-h-11 items-center hover:text-red">Privacy Policy</Link></li>
+          <li><Link to="/terms" className="inline-flex min-h-11 items-center hover:text-red">Terms of Use</Link></li>
+        </ul>
+      </div>
     </footer>
   )
 }

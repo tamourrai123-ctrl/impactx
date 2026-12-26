@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import ContactForm from '../components/ContactForm'
 import { site } from '../config/site'
@@ -6,7 +5,6 @@ import { services } from '../config/content'
 
 export default function Contact() {
   const [params] = useSearchParams()
-  useEffect(() => { document.title = 'Contact | ImpactX Marketing' }, [])
   const initial = services.find((s) => s.slug === params.get('service'))?.name
   return (
     <section>
